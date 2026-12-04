@@ -24,6 +24,7 @@ __export(index_config_exports, {
 module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
   sextb: {
-    host: "https://sextb.net"
+    host: "https://sextb.net",
+    cookie: ""
   }
 };
