@@ -4,7 +4,7 @@
 WidgetMetadata = {
   id: "jack.pubjav",
   title: "PubJAV",
-  version: "1.0.0",
+  version: "1.0.1",
   requiredVersion: "0.0.1",
   description: "PubJAV 最新/分类/搜索与播放",
   author: "jack",
@@ -293,14 +293,29 @@ async function playFrom(origin, detailUrl, filmId, episode, label) {
 }
 
 async function loadResource(link) {
-  const parts = String(link || "").split(":");
-  const filmId = parts[1] || "";
-  const episode = parts[2] || "0";
-  const slug = parts.slice(3).join(":");
-  const detailUrl = HOST + "/play/" + slug;
   const results = [];
-  const main = await playFrom(HOST, detailUrl, filmId, episode, "PubJAV");
-  if (main) results.push(main);
+  let slug = "";
+  // Rex 电影型详情会直接把详情链接传进来：现抓服务器逐条试，全部返回作线路
+  if (/^https?:\/\//.test(String(link || ""))) {
+    slug = String(link).split("/").pop();
+    const detailUrl = HOST + "/play/" + slug;
+    try {
+      const page = await httpGet(detailUrl);
+      const info = serversOf(page);
+      for (const srv of info.servers) {
+        const r = await playFrom(HOST, detailUrl, info.filmId, srv.ep, srv.label);
+        if (r) results.push(r);
+      }
+    } catch (e) {}
+  } else {
+    const parts = String(link || "").split(":");
+    const filmId = parts[1] || "";
+    const episode = parts[2] || "0";
+    slug = parts.slice(3).join(":");
+    const detailUrl = HOST + "/play/" + slug;
+    const main = await playFrom(HOST, detailUrl, filmId, episode, "PubJAV");
+    if (main) results.push(main);
+  }
   if (!results.length) {
     const base = slug.replace(/-rm$/, "");
     const pages = [
