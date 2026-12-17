@@ -1,0 +1,15 @@
+{
+  "title": "PubJAV 模块",
+  "description": "PubJAV 最新/分类/搜索与播放",
+  "widgets": [
+    {
+      "id": "jack.pubjav",
+      "title": "PubJAV",
+      "version": "1.0.0",
+      "requiredVersion": "0.0.1",
+      "description": "PubJAV 最新/分类/搜索与播放",
+      "author": "jack",
+      "url": "https://cdn.jsdelivr.net/gh/jacktv129/sex@main/pubjav-rex.js"
+    }
+  ]
+}
