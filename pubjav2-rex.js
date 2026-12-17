@@ -4,7 +4,7 @@
 WidgetMetadata = {
   id: "jack.pubjav2",
   title: "PubJAV",
-  version: "1.0.4",
+  version: "1.0.5",
   requiredVersion: "0.0.1",
   description: "PubJAV 最新/分类/搜索与播放",
   author: "jack",
@@ -41,6 +41,14 @@ WidgetMetadata = {
         },
         { name: "page", title: "页码", type: "page" }
       ]
+    },
+    {
+      id: "loadResource",
+      title: "加载资源",
+      functionName: "loadResource",
+      type: "stream",
+      cacheDuration: 0,
+      params: []
     },
     {
       id: "search",
@@ -84,7 +92,7 @@ function parseList(html) {
     const runM = block.match(/class="[^"]*mli-runtimes[^"]*"[^>]*>([^<]+)</i);
     seen.add(link[1]);
     out.push({
-      id: link[1],
+      id: HOST + "/play/" + link[1],
       type: "url",
       title: titleM ? titleM[1].replace(/<[^>]+>/g, "").trim() : link[1].toUpperCase(),
       posterPath: picM ? picM[1] : "",
@@ -164,7 +172,7 @@ async function loadDetail(link) {
   };
   const info = serversOf(page);
   return {
-    id: slug,
+    id: detailUrl,
     type: "url",
     title: (meta("og:title") || slug.toUpperCase()).replace(/\s*\|\s*PUBJAV\.COM\s*$/i, ""),
     description: meta("og:description"),
@@ -302,7 +310,9 @@ async function playFrom(origin, detailUrl, filmId, episode, label) {
   return null;
 }
 
-async function loadResource(link) {
+async function loadResource(params) {
+  const link = typeof params === "string" ? params
+    : (params && (params.link || params.videoUrl || params.id)) || "";
   const results = [];
   let slug = "";
   // Rex 电影型详情会直接把详情链接传进来：现抓服务器逐条试，全部返回作线路
