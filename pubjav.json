@@ -1,0 +1,19 @@
+{
+  "spider": "",
+  "wallpaper": "",
+  "sites": [
+    {
+      "key": "pubjav",
+      "name": "PubJAV",
+      "type": 3,
+      "api": "./pubjav.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    }
+  ],
+  "parses": [],
+  "lives": [],
+  "flags": []
+}
