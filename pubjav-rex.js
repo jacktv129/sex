@@ -4,7 +4,7 @@
 WidgetMetadata = {
   id: "jack.pubjav",
   title: "PubJAV",
-  version: "1.0.1",
+  version: "1.0.2",
   requiredVersion: "0.0.1",
   description: "PubJAV 最新/分类/搜索与播放",
   author: "jack",
@@ -45,10 +45,9 @@ WidgetMetadata = {
   ],
   search: {
     title: "PubJAV 搜索",
-    functionName: "search",
+    functionName: "searchPubjav",
     params: [
-      { name: "keyword", title: "关键词", type: "input", description: "番号或演员名，如 IPBZ-022 / Mitsuri Nagahama" },
-      { name: "page", title: "页码", type: "page" }
+      { name: "keyword", title: "搜索关键词", type: "input", description: "番号或演员名，如 IPBZ-022 / Mitsuri Nagahama" }
     ]
   }
 };
@@ -104,7 +103,7 @@ async function loadList(params = {}) {
   return parseList(await httpGet(url));
 }
 
-async function search(params = {}) {
+async function searchPubjav(params = {}) {
   const kw = String(params.keyword || params.query || "").trim();
   if (!kw) return [];
   const candidates = [kw];
