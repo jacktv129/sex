@@ -4,7 +4,7 @@
 WidgetMetadata = {
   id: "jack.pubjav",
   title: "PubJAV",
-  version: "1.0.3",
+  version: "1.0.4",
   requiredVersion: "0.0.1",
   description: "PubJAV 最新/分类/搜索与播放",
   author: "jack",
@@ -40,6 +40,14 @@ WidgetMetadata = {
           ]
         },
         { name: "page", title: "页码", type: "page" }
+      ]
+    },
+    {
+      id: "search",
+      title: "搜索",
+      functionName: "searchPubjav",
+      params: [
+        { name: "keyword", title: "搜索关键词", type: "input", description: "番号或演员名，如 IPBZ-022 / Mitsuri Nagahama" }
       ]
     }
   ],
