@@ -4,7 +4,7 @@
 WidgetMetadata = {
   id: "jack.pubjav",
   title: "PubJAV",
-  version: "1.0.2",
+  version: "1.0.3",
   requiredVersion: "0.0.1",
   description: "PubJAV 最新/分类/搜索与播放",
   author: "jack",
@@ -242,6 +242,7 @@ async function resolveEmbed(url, referer, depth) {
   return "";
 }
 
+let lastAjaxDiag = "";
 async function ajaxPlayer(origin, detailUrl, filmId, episode) {
   try {
     const res = await Widget.http.post(
@@ -266,12 +267,14 @@ async function ajaxPlayer(origin, detailUrl, filmId, episode) {
       }
     );
     const data = res.data;
+    lastAjaxDiag = origin + " ajax ok len=" + String(typeof data === "string" ? data.length : JSON.stringify(data || "").length);
     if (data && typeof data === "object") return String(data.player || data.data || "");
     try {
       const obj = JSON.parse(String(data || ""));
       return String(obj.player || obj.data || "");
     } catch (e) { return String(data || ""); }
   } catch (e) {
+    lastAjaxDiag = origin + " ajax 失败 " + String(e && e.message || e).slice(0, 80);
     return "";
   }
 }
@@ -337,6 +340,15 @@ async function loadResource(link) {
       }
       if (results.length) break;
     }
+  }
+  if (!results.length) {
+    results.push({
+      name: "诊断(无可用线路)",
+      description: lastAjaxDiag || "ajax 无回包",
+      url: HOST + "/v/" + slug,
+      playerType: "app",
+      customHeaders: { "Referer": HOST + "/", "User-Agent": UA_IOS }
+    });
   }
   return results;
 }
