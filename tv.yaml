@@ -55,6 +55,8 @@ proxy-groups:
   interval: 300
   tolerance: 50
 rules:
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+- DOMAIN-SUFFIX,googleapis.com,🚀 节点选择
 - DOMAIN-SUFFIX,youtube.com,🚀 节点选择
 - DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
 - DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
