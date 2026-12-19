@@ -1,0 +1,65 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fake-ip-filter:
+  - '*.lan'
+  - localhost
+proxies:
+- type: trojan
+  name: 🇰🇷 韩国 009 trojan · 204ms
+  server: 01a.seoulcityhall.com.ua
+  port: 2051
+  password: 6e1b9a65-884f-3aa9-9469-bf6ec0f08610
+  udp: true
+  tls: true
+  servername: 45.32.28.232
+  sni: 45.32.28.232
+  skip-cert-verify: false
+- type: trojan
+  name: 🇰🇷 韩国 008 trojan · 212ms
+  server: 02a.seoulcitygovernment.com.ua
+  port: 2050
+  password: 6e1b9a65-884f-3aa9-9469-bf6ec0f08610
+  udp: true
+  tls: true
+  servername: 45.32.28.232
+  sni: 45.32.28.232
+  skip-cert-verify: false
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ♻️ 自动测速
+  - 🇰🇷 韩国 009 trojan · 204ms
+  - 🇰🇷 韩国 008 trojan · 212ms
+  - DIRECT
+- name: ♻️ 自动测速
+  type: url-test
+  proxies:
+  - 🇰🇷 韩国 009 trojan · 204ms
+  - 🇰🇷 韩国 008 trojan · 212ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+rules:
+- DOMAIN-SUFFIX,youtube.com,🚀 节点选择
+- DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
+- DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
+- DOMAIN-SUFFIX,ggpht.com,🚀 节点选择
+- DOMAIN-SUFFIX,google.com,🚀 节点选择
+- DOMAIN-SUFFIX,gstatic.com,🚀 节点选择
+- GEOIP,CN,DIRECT
+- MATCH,🚀 节点选择
