@@ -416,8 +416,8 @@ proxy-groups:
   - TW trojan 05
   - TW trojan 06
   url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
+  interval: 1800
+  tolerance: 200
 rules:
 - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
 - GEOIP,CN,DIRECT
