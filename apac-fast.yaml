@@ -1,0 +1,686 @@
+# jack 苏州用 · 亚太低延时预筛 2026-12-19
+# 香港/台湾/日本/新加坡/韩国，服务器IP地理位置已核对(域名节点除外)
+# 导入后点延迟测试，🚀自动选最快 会按你本地网络选延时最低的
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+proxies:
+- name: 🇭🇰 香港 01 vless
+  server: 191.223.39.92
+  port: 443
+  type: vless
+  uuid: 2d526093-4fbf-41aa-9cdd-34713ac568f1
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港 02 ss
+  server: 151.247.44.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇰 香港 03 vless
+  server: 218.102.64.147
+  port: 11310
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- name: 🇭🇰 香港 04 vless
+  server: 218.102.64.147
+  port: 9383
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- name: 🇭🇰 香港 05 vless
+  server: 45.221.114.46
+  port: 12611
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- type: vless
+  name: 🇭🇰 香港 06 vless
+  server: 151.247.44.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- type: trojan
+  name: 🇭🇰 香港 07 trojan
+  server: 74.52.13.138
+  port: 29000
+  password: b719b719-4dfa-43ba-af5b-904df680ee3f
+  udp: true
+  tls: true
+  servername: www.biliimg.com
+  sni: www.biliimg.com
+  skip-cert-verify: false
+- cipher: chacha20-ietf-poly1305
+  name: 🇭🇰 香港 08 ss
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  type: ss
+- cipher: aes-256-gcm
+  name: 🇭🇰 香港 09 ss
+  password: DdJqjGAQ8QZzgSOn4rU/KG3zsNm+SVrDE3wMWxVlHt8=
+  port: 10612
+  server: 47.242.116.137
+  type: ss
+- name: 🇭🇰 香港 10 hysteria2
+  server: 202.146.222.29
+  port: 443
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: 🇹🇼 台湾 01 ss
+  server: 136.176.200.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇹🇼 台湾 02 vless
+  server: 45.207.159.60
+  port: 53725
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- name: 🇹🇼 台湾 03 hysteria2
+  server: 103.115.109.49
+  port: 443
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: 🇹🇼 台湾 04 hysteria2
+  server: 160.187.100.109
+  port: 443
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: 🇹🇼 台湾 05 trojan
+  server: 1.165.9.27
+  port: 443
+  type: trojan
+  password: ba2fc863-a792-4163-b2e6-d8b529fec1e7
+  udp: true
+  sni: zephyr-tw2.bpca2026.top
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: zephyr-tw2.bpca2026.top
+- name: 🇹🇼 台湾 06 ss
+  server: 36.224.152.189
+  port: 50099
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: 7e731ec3-f8e1-43f6-92cf-3978d14705c4
+  udp: true
+- name: 🇯🇵 日本 01 vless
+  server: 139.162.91.182
+  port: 443
+  type: vless
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本 02 vless
+  server: 172.105.197.24
+  port: 443
+  type: vless
+  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
+    short-id: 772bef67
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本 03 vless
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本 04 vless
+  server: 139.162.91.137
+  port: 443
+  type: vless
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
+    short-id: 0c0c806b
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本 05 vless
+  server: 139.162.91.209
+  port: 443
+  type: vless
+  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
+    short-id: 83fcd6d1
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本 06 vless
+  server: 139.162.91.235
+  port: 443
+  type: vless
+  uuid: df11261b-e25e-4dd5-8f41-752e00d53f00
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: HiRJjG4A3cKRjmd2bfWtnU0Z32DzWxsytqFc88pCsDQ
+    short-id: 04bc2d25
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本 07 ss
+  server: 163.8.44.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇯🇵 日本 08 vless
+  server: 45.196.233.54
+  port: 18549
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- type: vless
+  name: 🇯🇵 日本 09 vless
+  server: 5.104.86.1
+  port: 443
+  uuid: 9be9e1e4-d1fc-4423-b22d-cd07a4381acb
+  udp: true
+  tls: true
+  servername: cj1-e06.pages.dev
+  sni: cj1-e06.pages.dev
+  skip-cert-verify: true
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: cj1-e06.pages.dev
+- type: vless
+  name: 🇯🇵 日本 10 vless
+  server: 45.63.127.213
+  port: 443
+  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
+    short-id: b68f7194
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇸🇬 新加坡 01 ss
+  server: 158.173.142.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 02 vless
+  server: 206.54.46.225
+  port: 443
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- name: 🇸🇬 新加坡 03 vless
+  server: 206.54.46.241
+  port: 443
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- name: 🇸🇬 新加坡 04 ss
+  server: 149.88.106.73
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 05 ss
+  server: 149.88.107.74
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 06 ss
+  server: 149.88.106.74
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- type: hysteria2
+  name: 🇸🇬 新加坡 07 hysteria2
+  server: 52.77.222.153
+  port: 10000
+  password: LT6U9Fzh3yQQNslcVrAcDtnz
+  udp: true
+  servername: sg-transit-1.nebulacloud.win
+  sni: sg-transit-1.nebulacloud.win
+  skip-cert-verify: false
+- type: hysteria2
+  name: 🇸🇬 新加坡 08 hysteria2
+  server: 52.77.222.153
+  port: 10000
+  password: wWy7LbUXOkb6IOmtH2PhW4az
+  udp: true
+  servername: sg-transit-1.nebulacloud.win
+  sni: sg-transit-1.nebulacloud.win
+  skip-cert-verify: false
+- name: 🇰🇷 韩国 01 vless
+  server: 109.61.127.247
+  port: 443
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- name: 🇰🇷 韩国 02 vless
+  server: 121.154.67.134
+  port: 28017
+  type: vless
+  uuid: 26524cce-d514-4014-a426-365fb266a14d
+  tls: true
+  alpn:
+  - http/1.1
+  tfo: false
+  skip-cert-verify: true
+  servername: speedtest.danfengno1.kdns.fr
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /danfeng-public-ng3zjr-qba1sq-5pqc-59s5q5st
+    headers:
+      Host: speedtest.danfengno1.kdns.fr
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: 🇰🇷 韩国 03 ss
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
+- name: 🇰🇷 韩国 04 ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 141.164.34.105
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+- name: 🇰🇷 韩国 05 ss
+  cipher: aes-256-cfb
+  password: amazonskr05
+  port: 443
+  server: 43.203.214.65
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇰🇷 韩国 06 vless
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+proxy-groups:
+- name: 🚀 自动选最快
+  type: url-test
+  proxies:
+  - 🇭🇰 香港 01 vless
+  - 🇭🇰 香港 02 ss
+  - 🇭🇰 香港 03 vless
+  - 🇭🇰 香港 04 vless
+  - 🇭🇰 香港 05 vless
+  - 🇭🇰 香港 06 vless
+  - 🇭🇰 香港 07 trojan
+  - 🇭🇰 香港 08 ss
+  - 🇭🇰 香港 09 ss
+  - 🇭🇰 香港 10 hysteria2
+  - 🇹🇼 台湾 01 ss
+  - 🇹🇼 台湾 02 vless
+  - 🇹🇼 台湾 03 hysteria2
+  - 🇹🇼 台湾 04 hysteria2
+  - 🇹🇼 台湾 05 trojan
+  - 🇹🇼 台湾 06 ss
+  - 🇯🇵 日本 01 vless
+  - 🇯🇵 日本 02 vless
+  - 🇯🇵 日本 03 vless
+  - 🇯🇵 日本 04 vless
+  - 🇯🇵 日本 05 vless
+  - 🇯🇵 日本 06 vless
+  - 🇯🇵 日本 07 ss
+  - 🇯🇵 日本 08 vless
+  - 🇯🇵 日本 09 vless
+  - 🇯🇵 日本 10 vless
+  - 🇸🇬 新加坡 01 ss
+  - 🇸🇬 新加坡 02 vless
+  - 🇸🇬 新加坡 03 vless
+  - 🇸🇬 新加坡 04 ss
+  - 🇸🇬 新加坡 05 ss
+  - 🇸🇬 新加坡 06 ss
+  - 🇸🇬 新加坡 07 hysteria2
+  - 🇸🇬 新加坡 08 hysteria2
+  - 🇰🇷 韩国 01 vless
+  - 🇰🇷 韩国 02 vless
+  - 🇰🇷 韩国 03 ss
+  - 🇰🇷 韩国 04 ss
+  - 🇰🇷 韩国 05 ss
+  - 🇰🇷 韩国 06 vless
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇭🇰 香港
+  type: url-test
+  proxies:
+  - 🇭🇰 香港 01 vless
+  - 🇭🇰 香港 02 ss
+  - 🇭🇰 香港 03 vless
+  - 🇭🇰 香港 04 vless
+  - 🇭🇰 香港 05 vless
+  - 🇭🇰 香港 06 vless
+  - 🇭🇰 香港 07 trojan
+  - 🇭🇰 香港 08 ss
+  - 🇭🇰 香港 09 ss
+  - 🇭🇰 香港 10 hysteria2
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇹🇼 台湾
+  type: url-test
+  proxies:
+  - 🇹🇼 台湾 01 ss
+  - 🇹🇼 台湾 02 vless
+  - 🇹🇼 台湾 03 hysteria2
+  - 🇹🇼 台湾 04 hysteria2
+  - 🇹🇼 台湾 05 trojan
+  - 🇹🇼 台湾 06 ss
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇯🇵 日本
+  type: url-test
+  proxies:
+  - 🇯🇵 日本 01 vless
+  - 🇯🇵 日本 02 vless
+  - 🇯🇵 日本 03 vless
+  - 🇯🇵 日本 04 vless
+  - 🇯🇵 日本 05 vless
+  - 🇯🇵 日本 06 vless
+  - 🇯🇵 日本 07 ss
+  - 🇯🇵 日本 08 vless
+  - 🇯🇵 日本 09 vless
+  - 🇯🇵 日本 10 vless
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇸🇬 新加坡
+  type: url-test
+  proxies:
+  - 🇸🇬 新加坡 01 ss
+  - 🇸🇬 新加坡 02 vless
+  - 🇸🇬 新加坡 03 vless
+  - 🇸🇬 新加坡 04 ss
+  - 🇸🇬 新加坡 05 ss
+  - 🇸🇬 新加坡 06 ss
+  - 🇸🇬 新加坡 07 hysteria2
+  - 🇸🇬 新加坡 08 hysteria2
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇰🇷 韩国
+  type: url-test
+  proxies:
+  - 🇰🇷 韩国 01 vless
+  - 🇰🇷 韩国 02 vless
+  - 🇰🇷 韩国 03 ss
+  - 🇰🇷 韩国 04 ss
+  - 🇰🇷 韩国 05 ss
+  - 🇰🇷 韩国 06 vless
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🎯 手动选择
+  type: select
+  proxies:
+  - 🚀 自动选最快
+  - 🇭🇰 香港
+  - 🇹🇼 台湾
+  - 🇯🇵 日本
+  - 🇸🇬 新加坡
+  - 🇰🇷 韩国
+  - 🇭🇰 香港 01 vless
+  - 🇭🇰 香港 02 ss
+  - 🇭🇰 香港 03 vless
+  - 🇭🇰 香港 04 vless
+  - 🇭🇰 香港 05 vless
+  - 🇭🇰 香港 06 vless
+  - 🇭🇰 香港 07 trojan
+  - 🇭🇰 香港 08 ss
+  - 🇭🇰 香港 09 ss
+  - 🇭🇰 香港 10 hysteria2
+  - 🇹🇼 台湾 01 ss
+  - 🇹🇼 台湾 02 vless
+  - 🇹🇼 台湾 03 hysteria2
+  - 🇹🇼 台湾 04 hysteria2
+  - 🇹🇼 台湾 05 trojan
+  - 🇹🇼 台湾 06 ss
+  - 🇯🇵 日本 01 vless
+  - 🇯🇵 日本 02 vless
+  - 🇯🇵 日本 03 vless
+  - 🇯🇵 日本 04 vless
+  - 🇯🇵 日本 05 vless
+  - 🇯🇵 日本 06 vless
+  - 🇯🇵 日本 07 ss
+  - 🇯🇵 日本 08 vless
+  - 🇯🇵 日本 09 vless
+  - 🇯🇵 日本 10 vless
+  - 🇸🇬 新加坡 01 ss
+  - 🇸🇬 新加坡 02 vless
+  - 🇸🇬 新加坡 03 vless
+  - 🇸🇬 新加坡 04 ss
+  - 🇸🇬 新加坡 05 ss
+  - 🇸🇬 新加坡 06 ss
+  - 🇸🇬 新加坡 07 hysteria2
+  - 🇸🇬 新加坡 08 hysteria2
+  - 🇰🇷 韩国 01 vless
+  - 🇰🇷 韩国 02 vless
+  - 🇰🇷 韩国 03 ss
+  - 🇰🇷 韩国 04 ss
+  - 🇰🇷 韩国 05 ss
+  - 🇰🇷 韩国 06 vless
+rules:
+- GEOIP,CN,DIRECT
+- MATCH,🎯 手动选择
