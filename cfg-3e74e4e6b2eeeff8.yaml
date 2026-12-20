@@ -330,6 +330,371 @@ proxies:
   udp: true
   sni: bing.com
   network: tcp
+- cipher: aes-256-gcm
+  name: JP ss B01
+  password: '123456'
+  port: 5555
+  server: 8.216.14.14
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B02
+  password: '123456'
+  port: 5555
+  server: 8.216.9.154
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B03
+  password: '123456'
+  port: 5555
+  server: 8.216.18.189
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B04
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B05
+  password: '123456'
+  port: 5555
+  server: 8.216.15.30
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B06
+  password: '123456'
+  port: 5555
+  server: 8.216.6.19
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B07
+  password: '123456'
+  port: 5555
+  server: 8.216.18.170
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B08
+  password: '123456'
+  port: 5555
+  server: 8.216.6.223
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: JP ss B09
+  password: '123456'
+  port: 5555
+  server: 47.74.17.125
+  type: ss
+  udp: true
+- client-fingerprint: chrome
+  name: TW anytls B01
+  password: 0324fbc29561
+  port: 443
+  server: a54ge.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+- client-fingerprint: chrome
+  name: TW anytls B02
+  password: 0324fbc29561
+  port: 443
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  skip-cert-verify: true
+  sni: px.ads.linkedin.com
+  type: anytls
+  udp: true
+- client-fingerprint: chrome
+  name: HK anytls B01
+  password: 2902c46c8493
+  port: 443
+  server: 56481.df6h451rh.xin
+  skip-cert-verify: true
+  sni: images.ctfassets.net
+  type: anytls
+  udp: true
+- name: TW anytls B03
+  server: h1.woyaosongwaimai.top
+  port: 55005
+  type: anytls
+  password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
+  sni: tw2.jueduibupao.top
+  skip-cert-verify: true
+  udp: true
+- type: ss
+  name: SG ss B01
+  server: 43.160.157.206
+  port: 18888
+  password: 4b6bc6ca5a8dc860
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- type: ss
+  name: SG ss B02
+  server: 158.173.142.209
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- name: SG ss B03
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  port: 8080
+  server: 68.183.227.236
+  sub_tag: B007-260618
+  type: ss
+  udp: true
+- name: SG http B04
+  port: 443
+  server: 154.26.138.236
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: SG trojan B05
+  client-fingerprint: chrome
+  network: tcp
+  password: sshs8_6481354771
+  port: 2087
+  server: 86.38.247.109
+  skip-cert-verify: true
+  sni: ul-singapore1.09vpn.com
+  sub_tag: M003-260806
+  type: trojan
+  udp: true
+- type: anytls
+  name: HK anytls B02
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  password: 0324fbc29561
+  udp: true
+  tls: true
+  servername: images.ctfassets.net
+  sni: images.ctfassets.net
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- type: anytls
+  name: HK anytls B03
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  udp: true
+  tls: true
+  servername: docs.microsoft.com
+  sni: docs.microsoft.com
+  skip-cert-verify: false
+- type: anytls
+  name: TW anytls B04
+  server: rtifgjdr.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  udp: true
+  tls: true
+  servername: docs.microsoft.com
+  sni: docs.microsoft.com
+  skip-cert-verify: false
+- type: anytls
+  name: TW anytls B05
+  server: sdf65h46wr.df6h451rh.xin
+  port: 443
+  password: 0324fbc29561
+  udp: true
+  tls: true
+  servername: images.ctfassets.net
+  sni: images.ctfassets.net
+  skip-cert-verify: false
+- name: SG ss B06
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  port: 8080
+  server: 128.199.172.224
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: SG ss B07
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  port: 8080
+  server: 128.1.186.132
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: SG http B08
+  port: 443
+  server: 154.26.139.27
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: HK trojan B04
+  client-fingerprint: chrome
+  network: tcp
+  password: UX82473651
+  port: 443
+  server: peaceful-lamprey.otter826.click
+  skip-cert-verify: true
+  sni: peaceful-lamprey.otter826.click
+  sub_tag: A004-260618
+  type: trojan
+  udp: true
+- name: HK http B05
+  port: 443
+  server: fan.240104.xyz
+  skip-cert-verify: true
+  sni: fan.240104.xyz
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: SG http B09
+  password: ''
+  port: 9443
+  server: 149.88.99.209
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: TW http B06
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  udp: true
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+- name: HK http B06
+  port: 443
+  server: 202.85.53.25
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: TW http B07
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 443
+  server: tw4-cdn-route.couldflare-cdn.com
+  sni: tw4-cdn-route.couldflare-cdn.com
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  udp: true
+- name: KR ss B01
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.247.233.85
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+- name: KR ss B02
+  server: 141.164.45.187
+  port: 5498
+  type: ss
+  cipher: aes-256-gcm
+  password: lGqs95QkFHo2NV
+  udp: true
+- name: KR ss B03
+  server: 203.236.144.48
+  port: 8388
+  type: ss
+  cipher: aes-256-gcm
+  password: NekoClaudeKorean2026!
+  udp: true
+- name: KR ss B04
+  server: 141.164.45.187
+  port: 6679
+  type: ss
+  cipher: aes-256-gcm
+  password: TEzjfAYq2IjtuoS
+  udp: true
+- name: KR ss B05
+  server: 141.164.45.187
+  port: 9090
+  type: ss
+  cipher: aes-256-gcm
+  password: Y6R9pAtvxxzmGC
+  udp: true
+- name: HK ss B07
+  server: 151.247.44.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: HK trojan B08
+  server: 95.40.110.184
+  port: 50887
+  type: trojan
+  password: 6ec301428255a78a1d826988d86cc87e
+  udp: true
+  sni: www.nintendogames.net
+  network: tcp
+- name: HK trojan B09
+  server: 95.40.43.135
+  port: 50887
+  type: trojan
+  password: 6ec301428255a78a1d826988d86cc87e
+  udp: true
+  sni: www.nintendogames.net
+  client-fingerprint: chrome
+  network: tcp
+- name: KR trojan B06
+  type: trojan
+  network: ws
+  server: 158.247.211.170
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  skip-cert-verify: true
+  udp: true
+  sni: hhcm.hhxaf.cc.cd
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+- name: KR trojan B07
+  type: trojan
+  network: ws
+  server: 141.164.51.88
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  skip-cert-verify: true
+  udp: true
+  sni: hhcm.hhxaf.cc.cd
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+- name: KR trojan B08
+  type: trojan
+  network: ws
+  server: 118.218.10.159
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: tjsp.hhxaf.cc.cd
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: tjsp.hhxaf.cc.cd
+    path: /
+  udp: true
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -373,6 +738,48 @@ proxy-groups:
   - TW ss 04
   - TW trojan 05
   - TW trojan 06
+  - JP ss B01
+  - JP ss B02
+  - JP ss B03
+  - JP ss B04
+  - JP ss B05
+  - JP ss B06
+  - JP ss B07
+  - JP ss B08
+  - JP ss B09
+  - TW anytls B01
+  - TW anytls B02
+  - HK anytls B01
+  - TW anytls B03
+  - SG ss B01
+  - SG ss B02
+  - SG ss B03
+  - SG http B04
+  - SG trojan B05
+  - HK anytls B02
+  - HK anytls B03
+  - TW anytls B04
+  - TW anytls B05
+  - SG ss B06
+  - SG ss B07
+  - SG http B08
+  - HK trojan B04
+  - HK http B05
+  - SG http B09
+  - TW http B06
+  - HK http B06
+  - TW http B07
+  - KR ss B01
+  - KR ss B02
+  - KR ss B03
+  - KR ss B04
+  - KR ss B05
+  - HK ss B07
+  - HK trojan B08
+  - HK trojan B09
+  - KR trojan B06
+  - KR trojan B07
+  - KR trojan B08
   - DIRECT
 - name: ♻️ 自动测速
   type: url-test
@@ -415,6 +822,48 @@ proxy-groups:
   - TW ss 04
   - TW trojan 05
   - TW trojan 06
+  - JP ss B01
+  - JP ss B02
+  - JP ss B03
+  - JP ss B04
+  - JP ss B05
+  - JP ss B06
+  - JP ss B07
+  - JP ss B08
+  - JP ss B09
+  - TW anytls B01
+  - TW anytls B02
+  - HK anytls B01
+  - TW anytls B03
+  - SG ss B01
+  - SG ss B02
+  - SG ss B03
+  - SG http B04
+  - SG trojan B05
+  - HK anytls B02
+  - HK anytls B03
+  - TW anytls B04
+  - TW anytls B05
+  - SG ss B06
+  - SG ss B07
+  - SG http B08
+  - HK trojan B04
+  - HK http B05
+  - SG http B09
+  - TW http B06
+  - HK http B06
+  - TW http B07
+  - KR ss B01
+  - KR ss B02
+  - KR ss B03
+  - KR ss B04
+  - KR ss B05
+  - HK ss B07
+  - HK trojan B08
+  - HK trojan B09
+  - KR trojan B06
+  - KR trojan B07
+  - KR trojan B08
   url: http://www.gstatic.com/generate_204
   interval: 1800
   tolerance: 200
