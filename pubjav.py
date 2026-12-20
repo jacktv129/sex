@@ -639,6 +639,10 @@ class Spider(_Base):
     @staticmethod
     def _token(page_html):
         text = page_html or ""
+        pt_m = re.search(r'window\.__pt\s*=\s*"([^"]+)"', text)
+        pk_m = re.search(r'window\.__pk\s*=\s*"([^"]+)"', text)
+        if pt_m and pk_m:
+            return pt_m.group(1), pk_m.group(1)
         m = re.search(r'var\s+pt\s*=\s*"([^"]+)"\s*,\s*pk\s*=\s*"([^"]+)"', text)
         if m:
             return m.group(1), m.group(2)
@@ -959,6 +963,69 @@ class Spider(_Base):
                         return stream, ref
         return "", ""
 
+    def _widget_chain(self, slug, flag):
+        """WeBox widget 同款播放链（2026-12-20 jack 实测能播后移植）：
+        f4-sess 会话服务拿 embed -> sextb-hls Worker 全链代理出 master。
+        sess 不行再同会话 cookie 回显 POST /ajax/player 解 player_enc。
+        只返回 Worker 地址，绝不直出 m3u8。成功返回 master URL，失败回 ""。"""
+        if not slug:
+            return ""
+        line = "SW" if str(flag or "").upper().startswith("SW") else "F4"
+        durl = "%s/play/%s" % (self.host, urllib.parse.quote(slug))
+        worker = "https://sextb-hls.li768435813.workers.dev"
+        sess = "https://f4-sess-acme-a76e1.vercel.app/api/sess"
+        embed = ""
+        status, text = self._fetch(
+            "%s?u=%s&line=%s" % (sess, urllib.parse.quote(durl, safe=""), line),
+            extra_headers={"Accept": "application/json"})
+        if status == 200 and text:
+            try:
+                j = json.loads(text)
+                if j.get("ok") and j.get("embed"):
+                    embed = str(j["embed"])
+            except Exception:
+                pass
+        if not embed:
+            desktop = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+            _, page = self._fetch(durl, ua=desktop)
+            film_id, servers = self._servers_of(page)
+            pt, pk = self._token(page)
+            episode = ""
+            for label, ep in servers:
+                if label.upper() == line and not str(ep).startswith("-"):
+                    episode = ep
+                    break
+            if film_id and episode and pt and pk:
+                _, resp = self._fetch(
+                    self.host + "/ajax/player", referer=durl, ua=desktop,
+                    data={"episode": episode, "filmId": film_id, "pt": pt},
+                    extra_headers={
+                        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                        "Accept": "application/json, text/javascript, */*; q=0.01",
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Origin": self.host,
+                    })
+                try:
+                    enc = str((json.loads(resp) or {}).get("player_enc") or "")
+                except Exception:
+                    enc = ""
+                if enc:
+                    html = self._xor_decrypt(enc, pk)
+                    m = re.search(r'<iframe[^>]+src="(https?://[^"]+)"', html or "", re.I)
+                    if m:
+                        embed = _html.unescape(m.group(1))
+        if not embed:
+            return ""
+        master = "%s%s?u=%s&r=%s" % (
+            worker, "/v" if line == "SW" else "/f4",
+            urllib.parse.quote(embed, safe=""), urllib.parse.quote(durl, safe=""))
+        status, text = self._fetch(
+            master, extra_headers={"Accept": "application/vnd.apple.mpegurl,*/*"})
+        if status == 200 and text and "#EXTM3U" in text:
+            return master
+        return ""
+
     def playerContent(self, flag, id, vipFlags=None):
         pid = str(id or "")
         header = {"User-Agent": self.ua, "Referer": self.host + "/"}
@@ -967,6 +1034,9 @@ class Spider(_Base):
             film_id = parts[1] if len(parts) > 1 else ""
             episode = parts[2] if len(parts) > 2 else "0"
             slug = parts[3] if len(parts) > 3 else ""
+            master = self._widget_chain(slug, flag)
+            if master:
+                return {"parse": 0, "jx": 0, "url": master, "header": header}
             detail_url = "%s/play/%s" % (self.host, urllib.parse.quote(slug)) if slug else self.host + "/"
             # 详情页优先用缓存（少打请求），没有再现抓拿 cookie/令牌/服务器
             _, page = self._detail_cache.get(slug, (0, "")) if slug else (0, "")
