@@ -51,7 +51,7 @@ WidgetMetadata = {
   title: "SexTB",
   description: "SexTB：最新/有码/无码/素人/中文字幕/无码流出/减码等 28 个分类，线路可选（F4/SW/DD/FL/ST），详情页预解全部线路、每线探活带分辨率、播放走已部署 sextb-hls Worker v6 /ajax",
   author: "lai",
-  version: "1.1.1",
+  version: "1.1.2",
   requiredVersion: "0.0.1",
   site: "https://sextb.cc",
   detailCacheDuration: 180,
@@ -114,6 +114,7 @@ WidgetMetadata = {
 };
 
 var ajaxHtmlCache = {};
+var lastAjaxDiag = "";
 var HOSTS = ["https://sextb.cc", "https://sextb.net"];
 var SITE = HOSTS[0];
 var UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
@@ -522,11 +523,12 @@ async function postAjaxPlayer(origin, filmId, episode, pt, pk, cookie) {
   try {
     var res = await Widget.http.post(origin + "/ajax/player", body, { headers: headers, timeout: 12000 });
     var raw = res && res.data != null ? (typeof res.data === "string" ? res.data : JSON.stringify(res.data)) : "";
+    lastAjaxDiag = "ajax " + (res && (res.status || res.statusCode) || "?") + " len=" + raw.length + " " + raw.slice(0, 60).replace(/\s+/g, " ");
     var j = null;
     try { j = raw ? JSON.parse(raw) : null; } catch (e) { j = null; }
     var em = embedFromAjaxJson(j, pk);
     if (em) return em;
-  } catch (e) { /* 失败 */ }
+  } catch (e) { lastAjaxDiag = "ajax异常 " + String((e && e.message) || e).slice(0, 80); }
   return "";
 }
 
@@ -775,7 +777,7 @@ function lineEntries(durl, lines, rowsByLine, pic) {
     if (!rows || !rows.length) {
       eps.push({ name: nm, id: tok, link: tok });
       seasonEps.push({ title: nm, videoUrl: durl, episodeNumber: eps.length, customHeaders: { "User-Agent": UA, "Referer": durl } });
-      items.push({ id: tok, type: "url", title: nm, mediaType: "movie", posterPath: pic, videoUrl: durl, link: tok, episode: eps.length, episodeNumber: eps.length, seasonIndex: 1, seasonNumber: 1, customHeaders: { "User-Agent": UA, "Referer": durl }, playerType: "app", description: nm + "线未解出，点播重试" });
+      items.push({ id: tok, type: "url", title: nm, mediaType: "movie", posterPath: pic, videoUrl: durl, link: tok, episode: eps.length, episodeNumber: eps.length, seasonIndex: 1, seasonNumber: 1, customHeaders: { "User-Agent": UA, "Referer": durl }, playerType: "app", description: nm + "线未解出 " + lastAjaxDiag });
       liveArr.push(true);
       continue;
     }
