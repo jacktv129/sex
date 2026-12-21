@@ -410,6 +410,27 @@ class Spider(_Base):
     def searchContent(self, key, quick=False, pg=1):
         pg = max(1, int(pg or 1))
         kw = str(key or "").strip()
+        # 演员搜索：fan:/actor: 前缀，或纯英文名（带空格）先走演员页，支持翻页
+        actor_kw = ""
+        m_actor = re.match(r"^(?:fan|actor)[:：]\s*(.+)$", kw, re.I)
+        if m_actor:
+            actor_kw = m_actor.group(1).strip()
+        elif re.fullmatch(r"[A-Za-z]+(?: [A-Za-z]+)+", kw):
+            actor_kw = kw
+        if actor_kw:
+            actor = re.sub(r"[^a-z0-9]+", "-", actor_kw.lower()).strip("-")
+            if actor:
+                base = "%s/actor/%s" % (self.host, actor)
+                urls = [base] if pg == 1 else [base + "/pg-%d" % pg,
+                                               base + "?pg=%d" % pg]
+                for url in urls:
+                    _, page = self._fetch(url, timeout=10)
+                    vods = self._parse_list(page)
+                    if vods:
+                        return {"list": vods, "page": pg, "pagecount": 9999,
+                                "limit": PAGE_SIZE, "total": 999999}
+                if m_actor:
+                    kw = actor_kw
         candidates = [kw]
         if " " in kw:
             candidates += [kw.replace(" ", "-"), kw.lower().replace(" ", "-"),
