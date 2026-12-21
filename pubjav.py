@@ -445,7 +445,8 @@ class Spider(_Base):
             words = kw.split()
             if len(words) == 2:
                 candidates += [" ".join(reversed(words)),
-                               "-".join(reversed(words)).lower()]
+                               "-".join(reversed(words)).lower(),
+                               words[0], words[1]]
         slugs = self._code_slugs(kw)
         if slugs:
             candidates.append(slugs[0])
