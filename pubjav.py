@@ -502,7 +502,7 @@ class Spider(_Base):
         if not vods and pg == 1:
             vods = [{
                 "vod_id": "__diag__",
-                "vod_name": "搜索无结果：%s（最近请求 %s）" % (kw, self._last_status),
+                "vod_name": "%s 搜索无结果 %s" % (self._last_status, kw),
                 "vod_pic": "",
                 "vod_remarks": "诊断",
             }]
