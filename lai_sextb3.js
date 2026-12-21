@@ -51,10 +51,10 @@ WidgetMetadata = {
   title: "SexTB",
   description: "SexTB：最新/有码/无码/素人/中文字幕/无码流出/减码等 28 个分类，线路可选（F4/SW/DD/FL/ST），详情页预解全部线路、每线探活带分辨率、播放走已部署 sextb-hls Worker v6 /ajax",
   author: "lai",
-  version: "1.1.3",
+  version: "1.1.4",
   requiredVersion: "0.0.1",
   site: "https://sextb.cc",
-  detailCacheDuration: 180,
+  detailCacheDuration: 0,
   modules: [
     {
       title: "搜索",
@@ -544,7 +544,7 @@ async function resolveViaWorker(durl, ep) {
     var det = await fetchDetailFull(durl);
     if (det.html) { html = det.html; cookie = det.cookie; }
     else html = await getHtml(durl);
-    if (!html) return null;
+    if (!html) { lastAjaxDiag = "详情页取不到"; return null; }
     var pt = (html.match(/window\.__pt\s*=\s*"([0-9a-fA-F]{32})"/) || [])[1] || "";
     var pk = (html.match(/window\.__pk\s*=\s*"([0-9a-fA-F]{32})"/) || [])[1] || "";
     var info = extractPlayerInfo(html);
@@ -582,7 +582,7 @@ async function resolveViaWorker(durl, ep) {
       }
     }
     if (!epObj) epObj = info.episodes[0];
-    if (!epObj) return null;
+    if (!epObj) { lastAjaxDiag = "无线路按钮"; return null; }
     // 主：设备侧 POST
     var embed = await postAjaxPlayer(origin, epObj.filmId || info.filmId, epObj.episode, pt, pk, cookie);
     if (embed) {
@@ -713,7 +713,7 @@ async function extractDirectHls(embed, referer) {
   try {
     var res = await Widget.http.get(embed, { headers: { "User-Agent": UA, "Referer": referer || REFERER }, timeout: 20000 });
     var html = res && res.data != null ? String(res.data) : "";
-    if (!html) return null;
+    if (!html) { lastAjaxDiag = "详情页取不到"; return null; }
     var links = extractHlsLinks(unpackDeanEdwards(html) || html);
     var raw = links.hls3 || links.hls2 || "";
     if (!raw) return null;
