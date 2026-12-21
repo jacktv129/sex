@@ -500,6 +500,33 @@ class Spider(_Base):
             if actor and "-" in actor:
                 _, page = self._fetch("%s/actor/%s" % (self.host, actor))
                 vods = self._parse_list(page)
+        # 跨站演员搜索兜底：javct/javplayer 搜人名，番号 slug 映射回 pubjav 详情
+        if not vods and pg == 1 and actor_kw:
+            actor = re.sub(r"[^a-z0-9]+", "-", actor_kw.lower()).strip("-")
+            parts = actor.split("-")
+            slugs = [actor] + ([parts[1] + "-" + parts[0]] if len(parts) == 2 else [])
+            urls = []
+            for origin in ("https://javct.net", "https://javplayer.org"):
+                for s in slugs:
+                    urls += ["%s/actor/%s" % (origin, s),
+                             "%s/search/%s" % (origin, s)]
+                urls.append("%s/search/%s" % (origin, urllib.parse.quote(actor_kw)))
+            seen = set()
+            for url in urls:
+                _, page = self._fetch(url, timeout=6)
+                for slug in re.findall(r'/v/([a-z0-9]+(?:-[a-z0-9]+)+)', page or "", re.I):
+                    slug = slug.lower()
+                    if slug in seen or slug in ("search", "actor"):
+                        continue
+                    seen.add(slug)
+                    vods.append({
+                        "vod_id": slug,
+                        "vod_name": slug.upper(),
+                        "vod_pic": "",
+                        "vod_remarks": slug.upper(),
+                    })
+                if vods:
+                    break
         if not vods and pg == 1:
             vods = [{
                 "vod_id": "__diag__",
