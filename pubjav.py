@@ -426,10 +426,10 @@ class Spider(_Base):
                 if len(parts) == 2:
                     slugs.append(parts[1] + "-" + parts[0])
                 urls = []
-                for s in slugs:
-                    base = "%s/actor/%s" % (self.host, s)
-                    urls += [base] if pg == 1 else [base + "/pg-%d" % pg,
-                                                     base + "?pg=%d" % pg]
+                for seg in ("actor", "actress", "actors", "star", "stars"):
+                    for s in slugs:
+                        base = "%s/%s/%s" % (self.host, seg, s)
+                        urls += [base] if pg == 1 else [base + "/pg-%d" % pg]
                 for url in urls:
                     _, page = self._fetch(url, timeout=10)
                     vods = self._parse_list(page)
@@ -499,6 +499,13 @@ class Spider(_Base):
             if actor and "-" in actor:
                 _, page = self._fetch("%s/actor/%s" % (self.host, actor))
                 vods = self._parse_list(page)
+        if not vods and pg == 1:
+            vods = [{
+                "vod_id": "__diag__",
+                "vod_name": "搜索无结果：%s（最近请求 %s）" % (kw, self._last_status),
+                "vod_pic": "",
+                "vod_remarks": "诊断",
+            }]
         return {
             "list": vods,
             "page": pg,
