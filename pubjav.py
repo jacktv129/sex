@@ -420,9 +420,16 @@ class Spider(_Base):
         if actor_kw:
             actor = re.sub(r"[^a-z0-9]+", "-", actor_kw.lower()).strip("-")
             if actor:
-                base = "%s/actor/%s" % (self.host, actor)
-                urls = [base] if pg == 1 else [base + "/pg-%d" % pg,
-                                               base + "?pg=%d" % pg]
+                # 演员页 slug 有正序/倒序两种（mitsuri-nagahama / nagahama-mitsuri）
+                parts = actor.split("-")
+                slugs = [actor]
+                if len(parts) == 2:
+                    slugs.append(parts[1] + "-" + parts[0])
+                urls = []
+                for s in slugs:
+                    base = "%s/actor/%s" % (self.host, s)
+                    urls += [base] if pg == 1 else [base + "/pg-%d" % pg,
+                                                     base + "?pg=%d" % pg]
                 for url in urls:
                     _, page = self._fetch(url, timeout=10)
                     vods = self._parse_list(page)
@@ -435,6 +442,10 @@ class Spider(_Base):
         if " " in kw:
             candidates += [kw.replace(" ", "-"), kw.lower().replace(" ", "-"),
                            kw.replace(" ", "+")]
+            words = kw.split()
+            if len(words) == 2:
+                candidates += [" ".join(reversed(words)),
+                               "-".join(reversed(words)).lower()]
         slugs = self._code_slugs(kw)
         if slugs:
             candidates.append(slugs[0])
