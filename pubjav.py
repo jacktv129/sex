@@ -191,7 +191,7 @@ class Spider(_Base):
                 if k.strip():
                     jar[k.strip()] = v.strip()
 
-    def _fetch(self, url, referer=None, data=None, ua=None, extra_headers=None):
+    def _fetch(self, url, referer=None, data=None, ua=None, extra_headers=None, timeout=None):
         """GET（data 非空时 POST 表单）。返回 (status, text)，顺带收 Set-Cookie 进罐。"""
         headers = self._headers(referer, ajax=data is not None, url=url, ua=ua)
         if extra_headers:
@@ -199,9 +199,9 @@ class Spider(_Base):
         try:
             if HAS_REQUESTS:
                 if data is not None:
-                    r = _req.post(url, data=data, headers=headers, timeout=REQ_TIMEOUT)
+                    r = _req.post(url, data=data, headers=headers, timeout=timeout or REQ_TIMEOUT)
                 else:
-                    r = _req.get(url, headers=headers, timeout=REQ_TIMEOUT)
+                    r = _req.get(url, headers=headers, timeout=timeout or REQ_TIMEOUT)
                 self._last_status = "%s %s" % (r.status_code, url)
                 try:
                     self._store_cookies(url, ["%s=%s" % kv for kv in r.cookies.items()])
@@ -211,7 +211,7 @@ class Spider(_Base):
             import urllib.request
             body = urllib.parse.urlencode(data).encode() if data is not None else None
             req = urllib.request.Request(url, data=body, headers=headers)
-            with urllib.request.urlopen(req, timeout=REQ_TIMEOUT) as resp:
+            with urllib.request.urlopen(req, timeout=timeout or REQ_TIMEOUT) as resp:
                 self._last_status = "%s %s" % (resp.status, url)
                 try:
                     self._store_cookies(url, resp.headers.get_all("Set-Cookie") or [])
@@ -515,16 +515,10 @@ class Spider(_Base):
         if not slug:
             return {"list": []}
         detail_url = "%s/play/%s" % (self.host, urllib.parse.quote(slug))
+        # 详情只发一次短超时请求：电视端点开不能等太久，取流时再补抓
         detail_status, page = self._detail_cache.get(slug, (0, ""))
         if not page:
-            detail_status, page = self._fetch(detail_url)
-            if not self._servers_of(page)[1]:
-                desktop_ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                              "AppleWebKit/537.36 (KHTML, like Gecko) "
-                              "Chrome/128.0.0.0 Safari/537.36")
-                status2, page2 = self._fetch(detail_url, ua=desktop_ua)
-                if self._servers_of(page2)[1]:
-                    detail_status, page = status2, page2
+            detail_status, page = self._fetch(detail_url, timeout=8)
             if page:
                 self._detail_cache[slug] = (detail_status, page)
 
@@ -543,11 +537,7 @@ class Spider(_Base):
         film_id, servers = self._servers_of(page)
         pt, pk = self._token(page)
         if not servers:
-            f2, sv2, pt2, pk2 = self._player_pages(slug)
-            film_id = film_id or f2
-            servers = sv2
-            pt, pk = pt or pt2, pk or pk2
-        if not servers and film_id:
+            # 不在详情阶段补抓播放页（慢），先给正片线，取流时再解析服务器
             servers.append(("正片", "0"))
 
         # VIP 负 ep 是付费线，过滤；预告类排最后
