@@ -51,7 +51,7 @@ WidgetMetadata = {
   title: "SexTB",
   description: "SexTB：最新/有码/无码/素人/中文字幕/无码流出/减码等 28 个分类，线路可选（F4/SW/DD/FL/ST），详情页预解全部线路、每线探活带分辨率、播放走已部署 sextb-hls Worker v6 /ajax",
   author: "lai",
-  version: "1.1.2",
+  version: "1.1.3",
   requiredVersion: "0.0.1",
   site: "https://sextb.cc",
   detailCacheDuration: 180,
@@ -548,7 +548,33 @@ async function resolveViaWorker(durl, ep) {
     var pt = (html.match(/window\.__pt\s*=\s*"([0-9a-fA-F]{32})"/) || [])[1] || "";
     var pk = (html.match(/window\.__pk\s*=\s*"([0-9a-fA-F]{32})"/) || [])[1] || "";
     var info = extractPlayerInfo(html);
-    if (!pt || !info.filmId || !info.episodes.length) return null;
+    if (!pt || !info.filmId || !info.episodes.length) {
+      // 跨站兜底：sextb 直连被 CF 挡时，去 javct/javplayer/pubjav 同番号页取 pt+ajax
+      var slug = pathOf(durl).replace(/^\//, "").replace(/\/$/, "");
+      var bases = slug.replace(/-rm$/i, "");
+      var cand = [
+        "https://javct.net/v/" + slug, "https://javct.net/v/" + bases,
+        "https://javplayer.org/v/" + slug, "https://javplayer.org/v/" + bases,
+        "https://pubjav.com/play/" + slug, "https://pubjav.com/play/" + bases
+      ];
+      var got = false;
+      for (var ci = 0; ci < cand.length; ci++) {
+        try {
+          var cres = await Widget.http.get(cand[ci], { headers: pageHeaders(cand[ci].split("/v/")[0].split("/play/")[0] + "/", null), timeout: 12000 });
+          var cbody = cres && cres.data != null ? String(cres.data) : "";
+          var cpt = (cbody.match(/window\.__pt\s*=\s*"([0-9a-fA-F]{32})"/) || [])[1] || "";
+          var cinfo = extractPlayerInfo(cbody);
+          if (cpt && cinfo.filmId && cinfo.episodes.length) {
+            html = cbody; pt = cpt;
+            pk = (cbody.match(/window\.__pk\s*=\s*"([0-9a-fA-F]{32})"/) || [])[1] || "";
+            info = cinfo; cookie = cookieFromHeaders((cres && cres.headers) || {});
+            origin = cand[ci].split("/v/")[0].split("/play/")[0];
+            got = true; break;
+          }
+        } catch (e) { /* 下一候选 */ }
+      }
+      if (!got) { lastAjaxDiag = "无pt/线路 跨站也无"; return null; }
+    }
     var epObj = null;
     if (ep && ep !== "0") {
       for (var i = 0; i < info.episodes.length; i++) {
