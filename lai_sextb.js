@@ -51,7 +51,7 @@ WidgetMetadata = {
   title: "SexTB",
   description: "SexTB：最新/有码/无码/素人/中文字幕/无码流出/减码等 28 个分类，线路可选（F4/SW/DD/FL/ST），详情页预解全部线路、每线探活带分辨率、播放走已部署 sextb-hls Worker v6 /ajax",
   author: "lai",
-  version: "1.1.0",
+  version: "1.1.1",
   requiredVersion: "0.0.1",
   site: "https://sextb.cc",
   detailCacheDuration: 180,
@@ -113,6 +113,7 @@ WidgetMetadata = {
   }
 };
 
+var ajaxHtmlCache = {};
 var HOSTS = ["https://sextb.cc", "https://sextb.net"];
 var SITE = HOSTS[0];
 var UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
