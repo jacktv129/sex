@@ -426,12 +426,12 @@ class Spider(_Base):
                 if len(parts) == 2:
                     slugs.append(parts[1] + "-" + parts[0])
                 urls = []
-                for seg in ("actor", "actress", "actors", "star", "stars"):
+                for seg in ("actor", "actress"):
                     for s in slugs:
                         base = "%s/%s/%s" % (self.host, seg, s)
                         urls += [base] if pg == 1 else [base + "/pg-%d" % pg]
                 for url in urls:
-                    _, page = self._fetch(url, timeout=10)
+                    _, page = self._fetch(url, timeout=6)
                     vods = self._parse_list(page)
                     if vods:
                         return {"list": vods, "page": pg, "pagecount": 9999,
