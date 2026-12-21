@@ -47,7 +47,7 @@
 //   无 seasons/episodeItems，详情页没有可点的线路入口（用户 06:08
 //   补充：压根没有线路选择，F4、SW 都不出）。根治办法即本版 v1.0.3。
 WidgetMetadata = {
-  id: "lai_sextb",
+  id: "lai_sextb3",
   title: "SexTB",
   description: "SexTB：最新/有码/无码/素人/中文字幕/无码流出/减码等 28 个分类，线路可选（F4/SW/DD/FL/ST），详情页预解全部线路、每线探活带分辨率、播放走已部署 sextb-hls Worker v6 /ajax",
   author: "lai",
