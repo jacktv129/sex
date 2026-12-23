@@ -869,5 +869,7 @@ proxy-groups:
   tolerance: 200
 rules:
 - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+- DOMAIN-SUFFIX,workers.dev,🚀 节点选择
+- DOMAIN-SUFFIX,vercel.app,🚀 节点选择
 - GEOIP,CN,DIRECT
 - MATCH,🚀 节点选择
